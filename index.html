@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Léon Vachette | DevOps / Cloud</title>
+<meta name="description" content="Portfolio de Léon Vachette, étudiant en Master Infrastructures SI - Cloud et Mobile à SupInfo, à la recherche d'une alternance DevOps / Cloud à Paris.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F9FC; --surface:#FFFFFF; --ink:#1B2433; --muted:#566178; --line:#DCE3EE;
+  --accent:#2B50F0; --accent-dark:#1E3BC0; --tint:#E9EEFD; --band:#EDF2FB;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Public Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(2.6rem,8vw,4.75rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,4vw,2.2rem);font-weight:700;margin-bottom:.5rem}
+h3{font-size:1.2rem;font-weight:700}
+.intro{color:var(--muted);max-width:40rem;margin:0 0 2rem}
+
+/* Barre de navigation fixe */
+.bar{position:sticky;top:0;z-index:10;background:rgba(247,249,252,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem}
+.logo{font:700 1.2rem var(--head);text-decoration:none;color:var(--ink)}
+.bar ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.bar li a{display:block;padding:.35rem .7rem;border-radius:.4rem;text-decoration:none;color:var(--muted);font-weight:500}
+.bar li a:hover{background:var(--tint);color:var(--accent-dark)}
+
+/* Boutons */
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:.5rem;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.main{background:var(--accent);color:#fff}
+.btn.main:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn.alt{background:var(--surface);color:var(--accent)}
+.btn.alt:hover{background:var(--tint)}
+
+/* Accueil */
+.hero{background:var(--band);border-bottom:1px solid var(--line);padding:4rem 0 3.5rem}
+.hero .role{font:500 1.4rem var(--head);color:var(--accent-dark);margin:.6rem 0 0}
+.hero .lead{max-width:40rem;font-size:1.2rem;color:var(--muted);margin:1.25rem 0 1.75rem}
+
+/* Sections */
+section{padding:4rem 0;border-top:1px solid var(--line)}
+section.alt{background:var(--band)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.25rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.card p{margin:0;color:var(--muted)}
+.card .btn{margin-top:auto;align-self:flex-start;padding:.5rem 1rem;font-size:.97rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.tags li{background:var(--tint);color:var(--accent-dark);padding:.2rem .65rem;border-radius:.4rem;font-size:.92rem;font-weight:500}
+.soon{background:#FFF4D6;color:#7A5A00;padding:.15rem .6rem;border-radius:.4rem;font-size:.88rem;font-weight:600;align-self:flex-start}
+.more{margin-top:1.5rem}
+
+/* Expérience et formation : frise */
+.timeline{list-style:none;margin:0;padding:0;border-left:3px solid var(--line)}
+.timeline > li{position:relative;padding:0 0 2rem 1.6rem}
+.timeline > li:last-child{padding-bottom:0}
+.timeline > li::before{content:"";position:absolute;left:-.55rem;top:.4rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--accent)}
+.when{display:block;color:var(--muted);font-size:.95rem}
+.org{color:var(--accent-dark);font-weight:600;margin:.2rem 0 0}
+.place{color:var(--muted);font-size:.95rem}
+.timeline ul.tasks{margin:.6rem 0 0;padding-left:1.15rem;max-width:46rem}
+.timeline ul.tasks li{margin-bottom:.25rem}
+.timeline p.desc{margin:.5rem 0 0;max-width:46rem}
+.badge{display:inline-block;background:var(--tint);color:var(--accent-dark);font-size:.88rem;font-weight:600;padding:.1rem .55rem;border-radius:.4rem;margin-left:.4rem;vertical-align:middle}
+
+.langs{margin-top:1.5rem;color:var(--muted)}
+.langs b{color:var(--ink)}
+
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="logo" href="#accueil">Léon Vachette</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#experience">Expérience</a></li>
+        <li><a href="#formation">Formation</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main>
+  <div class="hero" id="accueil">
+    <div class="wrap">
+      <h1>Léon Vachette</h1>
+      <p class="role">DevOps / SRE</p>
+      <p class="lead">Étudiant en Master 1 Infrastructures SI - Cloud et Mobile à SupInfo. Je cherche une alternance DevOps / Cloud de 1 à 2 ans, disponible immédiatement à Paris et en Île-de-France. Rythme : 3 semaines en entreprise, 1 semaine à l'école.</p>
+      <div class="btns">
+        <a class="btn main" href="#projets">Voir mes projets</a>
+        <a class="btn alt" href="Leon_Vachette_CV">Télécharger mon CV</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Expérience professionnelle</h2>
+      <p class="intro">Mes postes et stages en entreprise, du plus récent au plus ancien.</p>
+      <ol class="timeline">
+        <li>
+          <span class="when">Novembre 2025 – janvier 2026</span>
+          <h3>Chargé d'infrastructure</h3>
+          <p class="org">Substipharm <span class="place">· Boulogne-Billancourt</span></p>
+          <ul class="tasks">
+            <li>Administration de Microsoft 365</li>
+            <li>Mise en place d'un environnement de test pour CrowdSec</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">Novembre 2024 – novembre 2025</span>
+          <h3>Administrateur systèmes / DevOps</h3>
+          <p class="org">Gatewatcher <span class="place">· La Défense</span></p>
+          <ul class="tasks">
+            <li>Déploiement de VM avec Terraform, Ansible et GitLab, pour standardiser et rendre les déploiements reproductibles</li>
+            <li>Mise en place de WDS/MDT pour déployer les systèmes d'exploitation en infrastructure as code, avec la documentation technique</li>
+            <li>Contribution à une sandbox Microsoft 365 (authentification par certificat et documentation)</li>
+            <li>Support temporaire au SOC : tri et qualification des menaces (Gcenter, Cockpit)</li>
+            <li>Frontend d'un portail interne (Ansible et GitLab)</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">Juin – septembre 2024</span>
+          <h3>Administrateur réseaux <span class="badge">Stage</span></h3>
+          <p class="org">TIBCO <span class="place">· Lyon (hybride)</span></p>
+          <p class="desc">Sécurité périmétrique, SOC et administration réseau sur Fortigate NGFW. Formation au SIEM Splunk.</p>
+        </li>
+        <li>
+          <span class="when">Juin – septembre 2023</span>
+          <h3>Pentesteur <span class="badge">Stage</span></h3>
+          <p class="org">Alter Solutions France <span class="place">· Versailles</span></p>
+          <p class="desc">Systèmes et réseaux avec un accent sur le test d'intrusion : Burp Suite, LinPEAS, Root-Me, Kali Linux et ses outils intégrés.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="formation" class="alt">
+    <div class="wrap">
+      <h2>Formation</h2>
+      <p class="intro">Mon parcours à l'école.</p>
+      <ol class="timeline">
+        <li>
+          <span class="when">Septembre 2026 – en cours</span>
+          <h3>Master 1 : Infrastructures SI - Cloud et Mobile</h3>
+          <p class="org">SupInfo <span class="place">· Paris 15e</span></p>
+          <p class="desc">Suivi d'un Master 2 prévu ensuite, en alternance.</p>
+        </li>
+        <li>
+          <span class="when">Octobre 2022 – novembre 2025</span>
+          <h3>Bachelor Administrateur systèmes et réseaux : Infrastructure &amp; Cybersécurité</h3>
+          <p class="org">IPSSI <span class="place">· Paris 12e · Mention Bien</span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="wrap">
+      <h2>Projets personnels et académiques</h2>
+      <p class="intro">Chaque projet a sa page sur GitHub, avec sa description et ses captures d'écran. Le code reste privé.</p>
+      <div class="grid">
+
+        <article class="card">
+          <h3>Pipeline CI/CD complet</h3>
+          <p>Conteneurisation avec Docker, cluster Kubernetes sur Minikube, versioning sur Gitea, construction des images avec Jenkins et Kaniko, supervision avec Prometheus et Grafana, déploiement automatique avec ArgoCD.</p>
+          <ul class="tags"><li>Jenkins</li><li>Gitea</li><li>ArgoCD</li><li>Kubernetes</li></ul>
+          <a class="btn alt" href="https://github.com/currydepoulet/Pipeline-CI-CD">Voir le projet</a>
+        </article>
+
+        <article class="card">
+          <h3>Infrastructure complète sur Proxmox</h3>
+          <p>Une infrastructure entièrement hébergée sur Proxmox : VPN site-à-site et client-à-site via pfSense, filtrage web avec SquidGuard, IDS/IPS avec Suricata, redondance des pfSense avec pfsync et blocage d'IP par pays avec pfBlockerNG.</p>
+          <ul class="tags"><li>Proxmox</li><li>pfSense</li><li>Suricata</li><li>VPN</li></ul>
+          <a class="btn alt" href="https://github.com/currydepoulet/PFsense-infra">Voir le projet</a>
+        </article>
+
+        <article class="card">
+          <h3>Fleetman sur Kubernetes</h3>
+          <p>Projet de groupe à SupInfo : déployer l'application Fleetman sur un cluster d'un master et de deux workers.</p>
+          <ul class="tags"><li>Kubernetes</li><li>Docker</li></ul>
+          <a class="btn alt" href="https://github.com/currydepoulet/NOM-DU-REPO-FLEETMAN">Voir le projet</a>
+        </article>
+
+        <article class="card">
+          <h3>Infrastructure as code sur Azure</h3>
+          <span class="soon">À venir</span>
+          <p>Un projet DevOps sur Azure, entièrement automatisé et gratuit. Le schéma d'architecture sera ajouté ici.</p>
+          <ul class="tags"><li>Azure</li><li>IaC</li></ul>
+          <a class="btn alt" href="https://github.com/currydepoulet/Azure-llm-en-IAC-PB">Voir le projet</a>
+        </article>
+
+      </div>
+      <p class="more"><a href="https://github.com/currydepoulet">Voir tous mes dépôts sur GitHub</a></p>
+    </div>
+  </section>
+
+  <section id="competences" class="alt">
+    <div class="wrap">
+      <h2>Compétences</h2>
+      <p class="intro">Les outils que j'ai utilisés en entreprise et dans mes projets.</p>
+      <div class="grid">
+        <div class="card"><h3>Infrastructure as code et CI/CD</h3><ul class="tags"><li>GitLab</li><li>Terraform</li><li>Ansible</li><li>Kubernetes</li><li>Docker</li><li>Jenkins</li><li>ArgoCD</li></ul></div>
+        <div class="card"><h3>Supervision</h3><ul class="tags"><li>Prometheus</li><li>Grafana</li></ul></div>
+        <div class="card"><h3>Réseau et sécurité</h3><ul class="tags"><li>pfSense</li><li>Suricata</li><li>Splunk</li><li>Fortigate</li><li>SquidGuard</li></ul></div>
+        <div class="card"><h3>Systèmes d'exploitation</h3><ul class="tags"><li>Linux</li><li>Windows</li><li>Windows Server</li></ul></div>
+        <div class="card"><h3>Virtualisation</h3><ul class="tags"><li>vCenter</li><li>Proxmox</li></ul></div>
+      </div>
+      <p class="langs"><b>Langues :</b> français (langue maternelle), anglais (intermédiaire supérieur, B2).</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="intro">Je suis disponible immédiatement pour une alternance DevOps / Cloud à Paris et en Île-de-France. Écris-moi, je réponds vite.</p>
+      <div class="btns">
+        <a class="btn main" href="mailto:leon@vachette.net">leon@vachette.net</a>
+        <a class="btn alt" href="https://www.linkedin.com/in/l%C3%A9on-vachette-275762236/">LinkedIn</a>
+        <a class="btn alt" href="https://github.com/currydepoulet">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Léon Vachette</div>
+</footer>
+
+</body>
+</html>
